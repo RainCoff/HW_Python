@@ -9,7 +9,6 @@ POST_LIMIT = 5
 
 
 def weather_api(city: str, api_key: str) -> dict:
-    """Return current weather for a city."""
     response = requests.get(
         "https://api.openweathermap.org/geo/1.0/direct",
         params={"q": city, "limit": 1, "appid": api_key},
@@ -17,8 +16,6 @@ def weather_api(city: str, api_key: str) -> dict:
     )
     response.raise_for_status()
     locations = response.json()
-    if not locations:
-        raise ValueError(f"Город «{city}» не найден.")
 
     location = locations[0]
     response = requests.get(
